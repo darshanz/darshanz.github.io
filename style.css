@@ -1,28 +1,8 @@
-:root {
-    --color-text: #1f2933;
-    --color-muted: #53616f;
-    --color-heading: #111827;
-    --color-link: #2d417b;
-    --color-link-hover: #0f172a;
-    --color-rule: #e5e7eb;
-    --color-sidebar: #eaf3ff;
-    --color-bg: #ffffff;
-    --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.12);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-text: #cbd5e1;
-        --color-muted: #94a3b8;
-        --color-heading: #f1f5f9;
-        --color-link: #60a5fa;
-        --color-link-hover: #93c5fd;
-        --color-rule: #334155;
-        --color-sidebar: #1e293b;
-        --color-bg: #0f172a;
-        --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
-}
+/* ------------------------------------------------------------------
+   Sudarshan Pant's Home Page -- 1990s academic homepage style.
+   Netscape-grey background, Times, blue/purple underlined links,
+   grooved rules and beveled buttons. No rounded corners, no shadows.
+   ------------------------------------------------------------------ */
 
 *,
 *:before,
@@ -30,371 +10,324 @@
     box-sizing: border-box;
 }
 
-@font-face {
-    font-family: 'Roboto';
-    src: url('./fonts/Roboto-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
 html {
-    font-size: 100%;
     overflow-y: scroll;
 }
 
 body {
-    -webkit-font-smoothing: antialiased;
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.65;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    line-height: 1.4;
     margin: 0;
-    text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3 {
-    color: var(--color-heading);
-    font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1.25;
-}
-
-p {
-    margin-top: 0;
-    margin-bottom: 1rem;
 }
 
 a {
-    color: var(--color-link);
-    font-style: normal;
-    text-decoration: none;
+    color: #0000ee;
+    text-decoration: underline;
 }
 
+a:visited {
+    color: #551a8b;
+}
+
+a:active,
 a:hover {
-    color: var(--color-link-hover);
-    text-decoration: underline;
+    color: #ff0000;
+}
+
+p {
+    margin: 0 0 1em;
 }
 
 ul {
     margin-top: 0;
-    max-width: 760px;
+    padding-left: 2em;
 }
 
 li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.6em;
 }
 
-/* Two-column layout */
+/* Two columns: grey link sidebar on the left, white page on the right */
 .wrapper {
     display: flex;
     min-height: 100vh;
 }
 
 .left {
-    background-color: var(--color-sidebar);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 30%;
-    min-width: 256px;
+    background: #c0c0c0;
+    border-right: 3px ridge #ffffff;
+    flex: 0 0 280px;
+    max-width: 280px;
+    min-width: 280px;
+    font-size: 0.95em;
+    padding: 18px 14px;
 }
 
 .right {
-    margin-left: 30%;
-    width: 70%;
-    min-height: 100vh;
+    flex: 1;
+    min-width: 0;
 }
 
-/* Profile card in sidebar */
-.name-hero {
-    text-align: center;
-    width: 85%;
+.inner {
+    max-width: 800px;
+    padding: 8px 36px 32px;
 }
 
+/* Sidebar contents: photo, name, title, links */
 .me-img {
-    border: 4px solid #fff;
-    border-radius: 100%;
-    box-shadow: var(--shadow-soft);
+    border: 2px solid #000000;
     display: block;
-    filter: grayscale(25%);
-    height: 150px;
-    margin: 0 auto 0.75rem;
+    height: 160px;
+    margin: 0 auto 10px;
     object-fit: cover;
-    width: 150px;
-}
-
-.me-img:hover {
-    filter: grayscale(5%);
+    width: 130px;
 }
 
 .name-hero h1 {
-    font-size: 1.7rem;
-    font-weight: 700;
-    margin-bottom: 0.45rem;
+    font-size: 1.45em;
+    font-weight: bold;
+    margin: 0 0 0.3em;
     text-align: center;
-}
-
-.name-hero h1 em {
-    color: rgba(0, 0, 0, .3);
-    font-style: normal;
-    font-weight: 700;
 }
 
 .name-hero p {
-    color: var(--color-muted);
-    font-size: .86rem;
-    line-height: 1.55;
-    margin: 0.15rem 0;
+    margin: 0 0 0.25em;
     text-align: center;
 }
 
-.name-hero .name-text {
-    margin: 0 auto;
+.name-hero p:first-of-type {
+    font-style: italic;
 }
 
-/* Main content area */
-.inner {
-    font-size: 1rem;
-    margin: 0 auto;
-    max-width: 900px;
-    padding: 3.5em;
-}
-
-.inner h1 {
-    font-size: 1.75em;
-}
-
-.inner h2 {
-    font-size: 1.15rem;
-    margin-bottom: 1.1rem;
-}
-
-.inner h3 {
-    font-size: 1rem;
-    margin-top: 2.2rem;
-    margin-bottom: 1rem;
-}
-
-.inner p a {
-    color: var(--color-link);
-    font-style: normal;
-    text-decoration: none;
-}
-
-.inner p a:hover {
-    color: var(--color-link-hover);
-    text-decoration: underline;
-}
-
-.inner p em {
-    color: #475569;
-    font-style: normal;
-}
-
-.inner section {
-    margin: 44px auto;
-}
-
-section li strong {
-    color: var(--color-heading);
-    font-weight: 600;
-}
-
-section li i {
-    color: #475569;
-    font-size: 0.95rem;
-    font-style: normal;
-}
-
-.thin-text {
-    color: var(--color-heading);
-    font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-}
-
-.bottom-text {
-    margin-top: 4rem;
-    text-align: right;
-    width: 100%;
-}
-
-/* Social icons */
+/* Profile links: plain black glyphs that magnify like a dock on hover.
+   Growing the font-size (not transform) makes neighbours slide apart. */
 .social-icons {
+    align-items: flex-end;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 10px;
+    height: 24px;
     justify-content: center;
-    gap: 8px;
     list-style: none;
-    margin-top: 15px;
-    max-width: none;
+    margin: 16px 0 0;
     padding: 0;
+}
+
+/* The contact page also lists the icons in the main column */
+.right .social-icons {
+    justify-content: flex-start;
 }
 
 .social-icons li {
     display: flex;
-    margin-bottom: 0;
-}
-
-.social-icons a {
-    background-color: #fff;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 32px;
-    width: 32px;
-    transition: all 0.25s ease-in-out;
-}
-
-.social-icons a:hover {
-    text-decoration: none;
-}
-
-.social-icons a.twitter { color: #000000; }
-.social-icons a.twitter:hover { background-color: #000000; color: #fff; }
-
-.social-icons a.orcid { color: #A6CE39; }
-.social-icons a.orcid:hover { background-color: #A6CE39; color: #fff; }
-
-.social-icons a.linkedin { color: #0A66C2; }
-.social-icons a.linkedin:hover { background-color: #0A66C2; color: #fff; }
-
-.social-icons a.researchgate { color: #00CCBB; }
-.social-icons a.researchgate:hover { background-color: #00CCBB; color: #fff; }
-
-.social-icons a.scholar { color: #4285F4; }
-.social-icons a.scholar:hover { background-color: #4285F4; color: #fff; }
-
-.social-icons a.github { color: #181717; }
-.social-icons a.github:hover { background-color: #181717; color: #fff; }
-
-/* Buttons (PDF / dataset links) */
-button {
-    background: #fff;
-    border: 1px solid var(--color-rule);
-    border-radius: 6px;
-    color: var(--color-link);
-    cursor: pointer;
-    margin-left: 0.25rem;
-    padding: 0.2rem 0.4rem;
-}
-
-button:hover {
-    background: #eff6ff;
-    border-color: #bfdbfe;
-}
-
-/* Navigation */
-ul.topnav {
-    border-bottom: 1px solid var(--color-rule);
-    list-style-type: none;
     margin: 0;
-    overflow: hidden;
-    padding: 0;
+}
+
+.social-icons a,
+.social-icons a:visited {
+    color: #000000;
+    display: block;
+    font-size: 18px;
+    line-height: 0;
+    transition: font-size 0.18s ease-out, color 0.18s;
+}
+
+/* Hovered icon is biggest, its neighbours a bit smaller, then smaller again */
+.social-icons li:hover a {
+    font-size: 34px;
+}
+
+/* Each icon takes its own brand colour when hovered */
+.social-icons li:hover a.scholar { color: #4285F4; }
+.social-icons li:hover a.linkedin { color: #0A66C2; }
+.social-icons li:hover a.github { color: #181717; }
+.social-icons li:hover a.researchgate { color: #00CCBB; }
+.social-icons li:hover a.orcid { color: #A6CE39; }
+.social-icons li:hover a.twitter { color: #000000; }
+
+.social-icons li:hover + li a,
+.social-icons li:has(+ li:hover) a {
+    font-size: 26px;
+}
+
+.social-icons li:hover + li + li a,
+.social-icons li:has(+ li + li:hover) a {
+    font-size: 21px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social-icons a,
+    .social-icons a:visited {
+        transition: none;
+    }
+}
+
+/* Navigation: a stacked list of links in the sidebar */
+ul.topnav {
+    border-bottom: 2px groove #ffffff;
+    border-top: 2px groove #ffffff;
+    list-style: none;
+    margin: 1em 0 0.8em;
+    padding: 8px 0 4px;
 }
 
 ul.topnav li {
-    float: left;
-    margin-bottom: 0;
+    margin: 0 0 0.35em;
 }
 
-ul.topnav li a {
-    border-bottom: 2px solid transparent;
-    color: #64748b;
-    display: block;
-    font-weight: 500;
-    padding: 14px 16px 12px;
-    text-align: center;
-    text-decoration: none;
-}
-
-ul.topnav li a:hover:not(.active) {
-    color: var(--color-link-hover);
+ul.topnav li a:before {
+    color: #000000;
+    content: "\00BB\00A0";
+    display: inline-block;
     text-decoration: none;
 }
 
 ul.topnav li a.active {
-    border-bottom-color: var(--color-link);
-    color: var(--color-heading);
+    color: #000000;
+    font-weight: bold;
+    text-decoration: none;
 }
 
-ul.topnav li.right {
-    float: right;
+/* No icon fonts in the nav or headings -- 1997 didn't have them */
+ul.topnav i,
+ul.topnav svg,
+.thin-text i,
+.thin-text svg {
+    display: none;
 }
 
-/* FA icon spacing */
-ul.topnav li a i {
-    margin-right: 0.3rem;
+/* Section headings with a grooved rule under them */
+h1,
+h2,
+h3 {
+    font-family: "Times New Roman", Times, serif;
+}
+
+.inner h2,
+.thin-text {
+    border-bottom: 2px groove #c0c0c0;
+    font-size: 1.45em;
+    font-weight: bold;
+    margin: 1.4em 0 0.6em;
+    padding-bottom: 2px;
+}
+
+.inner h3,
+h3.thin-text {
+    border-bottom: none;
+    font-size: 1.15em;
+    margin: 1.2em 0 0.4em;
+}
+
+.inner section {
+    margin: 0 0 1.5em;
+}
+
+section li i {
+    font-style: italic;
+}
+
+/* Beveled grey buttons (PDF / dataset links) */
+button {
+    background: #c0c0c0;
+    border: 2px outset #ffffff;
+    color: #000000;
+    cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
     font-size: 0.85em;
+    margin-left: 0.3em;
+    padding: 0 6px;
 }
 
-.thin-text i {
-    margin-right: 0.4rem;
-    opacity: 0.6;
+button:active {
+    border-style: inset;
 }
 
-
-/* Dark mode overrides for hardcoded colors */
-@media (prefers-color-scheme: dark) {
-    .me-img { border-color: #475569; }
-    .name-hero h1 em { color: rgba(255, 255, 255, 0.25); }
-    .inner p em { color: #94a3b8; }
-    section li i { color: #94a3b8; }
-    ul.topnav li a { color: #94a3b8; }
-    .social-icons a { background-color: #334155; }
-    button {
-        background: #1e293b;
-        border-color: #475569;
-    }
-    button:hover {
-        background: #1e3a5f;
-        border-color: #3b82f6;
-    }
+button a,
+button a:visited {
+    color: #000000;
+    text-decoration: none;
 }
 
-/* Responsive */
-@media screen and (max-width: 75em) {
-    body { font-size: 16px; }
+/* Footer */
+.bottom-text {
+    border-top: 2px groove #c0c0c0;
+    font-size: 0.9em;
+    margin-top: 2em;
+    padding-top: 6px;
 }
 
-@media screen and (max-width: 60em) {
-    body { font-size: 14px; }
-}
-
-@media screen and (max-width: 48em) {
+/* Small screens: sidebar becomes a grey header band above the page */
+@media screen and (max-width: 640px) {
     .wrapper {
         flex-direction: column;
     }
 
     .left {
-        position: relative;
-        height: auto;
-        min-height: 320px;
-        width: 100%;
-        padding: 2rem 1rem;
+        border-bottom: 3px ridge #ffffff;
+        border-right: none;
+        flex-basis: auto;
     }
 
-    .right {
-        margin-left: 0;
-        width: 100%;
+    .inner {
+        padding: 8px 14px 24px;
+    }
+
+    ul.topnav {
+        text-align: center;
+    }
+
+    ul.topnav li {
+        display: inline;
+        margin: 0 0.4em;
     }
 }
 
-@media screen and (max-width: 600px) {
-    ul.topnav li.right,
-    ul.topnav li {
-        float: none;
-    }
+/* Little 90s web buttons in the sidebar (project links) */
+.sidebar-buttons {
+    border-top: 2px groove #ffffff;
+    margin-top: 10px;
+    padding-top: 12px;
+    text-align: center;
+}
+
+a.btn88,
+a.btn88:visited {
+    align-items: center;
+    background: #ffffff;
+    border: 2px outset #ffffff;
+    color: #000000;
+    display: inline-flex;
+    gap: 6px;
+    padding: 3px 8px 3px 5px;
+    text-align: left;
+    text-decoration: none;
+}
+
+a.btn88:hover {
+    background: #ffffcc;
+    color: #000000;
+}
+
+a.btn88:active {
+    border-style: inset;
+}
+
+a.btn88 span {
+    line-height: 1.1;
+}
+
+a.btn88 b {
+    display: block;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 13px;
+}
+
+a.btn88 small {
+    display: block;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 9px;
 }
